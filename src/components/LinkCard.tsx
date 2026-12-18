@@ -4,26 +4,26 @@ type LinkCardProps = {
   title: string;
   url: string;
   icon: IconName;
+  count: number;
+  onClick?: () => void;
 };
 
-export default function LinkCard({ title, url, icon }: LinkCardProps) {
+export default function LinkCard({ title, url, icon, count, onClick }: LinkCardProps) {
   return (
     <a
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex w-full items-center gap-4 rounded-2xl bg-white/60 p-2 shadow-[0_2px_16px_-6px_rgba(180,110,70,0.18)] ring-1 ring-white/80 backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:bg-white/85 hover:shadow-[0_10px_28px_-10px_rgba(180,110,70,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9825F] motion-reduce:transform-none motion-reduce:transition-none dark:bg-white/5 dark:ring-white/10 dark:hover:bg-white/10"
+      onClick={onClick}
+      onAuxClick={(e) => e.button === 1 && onClick?.()}
+      className="relative flex min-h-[56px] w-full items-center justify-center rounded-full bg-neutral-900 px-16 py-3 text-white shadow-[0_2px_8px_rgba(0,0,0,0.12)] hover:bg-black transition duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 motion-reduce:transform-none motion-reduce:transition-none dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 dark:focus-visible:ring-offset-black"
     >
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FBE9DC] text-[#A9643F] dark:bg-[#E8A987]/15 dark:text-[#E8A987]">
+      <span className="absolute left-2 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 dark:bg-neutral-900/10">
         <LinkIcon name={icon} />
       </span>
-      <span className="flex-1 text-center text-sm font-medium">{title}</span>
-      {/* 아이콘과 같은 폭을 두어 제목을 가운데에 맞춤 */}
-      <span
-        aria-hidden="true"
-        className="w-11 shrink-0 text-center text-stone-300 transition duration-300 group-hover:translate-x-0.5 group-hover:text-[#A9643F] motion-reduce:transform-none motion-reduce:transition-none dark:text-stone-600 dark:group-hover:text-[#E8A987]"
-      >
-        →
+      <span className="text-center text-[15px] font-medium">{title}</span>
+      <span className="absolute right-5 text-xs tabular-nums text-white/60 dark:text-neutral-900/60">
+        {count.toLocaleString("ko-KR")}회
       </span>
     </a>
   );
